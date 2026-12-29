@@ -1,0 +1,123 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/literata/opsz.css';
+@import '@fontsource-variable/sofia-sans-extra-condensed';
+
+@theme {
+  --font-display: 'Sofia Sans Extra Condensed Variable', 'Arial Narrow', sans-serif;
+  --font-text: 'Literata Variable', Georgia, serif;
+  --color-cover: #ffcb05;
+  --spacing-gutter: clamp(20px, 4.4vw, 64px);
+  --container-frame: 1320px;
+  --text-lead: clamp(50px, 9.1vw, 132px);
+  --text-lead--line-height: 0.9;
+  --text-lead--letter-spacing: -0.018em;
+  --text-lead-long: clamp(44px, 7.2vw, 104px);
+  --text-lead-long--line-height: 0.92;
+  --text-lead-long--letter-spacing: -0.016em;
+  --text-large: clamp(35px, 4.9vw, 70px);
+  --text-large--line-height: 0.98;
+  --text-large--letter-spacing: -0.01em;
+  --text-site: clamp(30px, 3vw, 42px);
+  --text-site--line-height: 1;
+  --text-story: clamp(20px, 1.75vw, 24px);
+  --text-story--line-height: 1.42;
+  --text-small: clamp(18px, 1.4vw, 19px);
+  --text-small--line-height: 1.45;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-chip: var(--chip);
+  --color-chip-ink: var(--chip-ink);
+  --color-chip-on: var(--chip-on);
+  --color-chip-on-ink: var(--chip-on-ink);
+  --color-vote: var(--vote);
+}
+
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#ffffff, #000000);
+  --ink: light-dark(#000000, #f2f2f0);
+  --soft: light-dark(#6a6a6a, #969696);
+  --chip: light-dark(#f0f0ee, #222222);
+  --chip-ink: var(--ink);
+  --chip-on: var(--ink);
+  --chip-on-ink: var(--page);
+  --vote: light-dark(#000000, #3d3d3d);
+  --vote-rest: grayscale(1) brightness(0.7);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+@utility on-cover {
+  color-scheme: light;
+  background: var(--color-cover);
+  color: #000000;
+  --page: var(--color-cover);
+  --ink: #000000;
+  --soft: #5c4900;
+  --chip: #000000;
+  --chip-ink: #ffcb05;
+  --chip-on: #ffffff;
+  --chip-on-ink: #000000;
+  --vote: #000000;
+  --vote-rest: grayscale(1) brightness(0.36);
+}
+
+@utility frame {
+  width: 100%;
+  max-width: var(--container-frame);
+  margin-inline: auto;
+  padding-inline: var(--spacing-gutter);
+}
+
+@utility field {
+  width: 100%;
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  background: transparent;
+  color: inherit;
+}
+
+@utility grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--page);
+    color: var(--ink);
+    font-family: var(--font-text);
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition: none !important;
+    }
+  }
+}
